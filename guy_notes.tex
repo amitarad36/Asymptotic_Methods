@@ -1,5 +1,6 @@
 % Compile: pdflatex guy_notes.tex (twice for the contents).
 % Source: guy_notes_26_11_26.pdf, all 33 pages.
+% Supplement: seven next-lesson photographs, numbered in upload order.
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -25,13 +26,14 @@
 \newtheorem{example}[definition]{Example}
 \numberwithin{equation}{section}
 \title{Asymptotic Methods\\\large Guy's Handwritten Notes: Edited LaTeX Transcription}
-\author{Source notes by Guy}
-\date{Source file dated 26 November 2026}
+\author{Guy's course notes, with supplementary class notes}
+\date{Edition of 29 November 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 An edited mathematical transcription of all 33 pages of
-\texttt{guy\_notes\_26\_11\_26.pdf}. The order of topics and worked
+\texttt{guy\_notes\_26\_11\_26.pdf} and seven photographs from the next
+lesson. Photograph numbers refer to upload order. The order of topics and worked
 examples follows the source. English and layout have been cleaned up;
 repeated algebra has occasionally been combined. Blue editorial notes
 identify substantive corrections, deductions, added hypotheses, and
@@ -1144,9 +1146,156 @@ $2\sqrt{1+\eps}-2\sqrt\eps$ verifies all three terms and confirms
 the source's conjectured $\OO(\eps^2)$ error, with next term
 $-\eps^2/4$.}
 
+\section{Splitting integrals at a singular endpoint}
+\subsection{A trigonometric integral: the leading term and its correction}
+{\small\color{gray}Lesson photographs 4--7.}\par
+Find the first two terms as $\eps\to0^+$ of
+\[
+ I(\eps)=\int_0^{\pi/4}\frac{d\theta}{\eps^2+\sin^2\theta}.
+\]
+For $\theta$ bounded away from zero the integrand is of order one.
+Where $\theta=\eps u$ with $u$ bounded, its height is of order
+$\eps^{-2}$ over a width of order $\eps$. This suggests a leading term
+of order $\eps^{-1}$. To find its coefficient and the constant that
+follows it, split at $\eps\ll\lambda\ll1$.
+
+\paragraph{Local contribution.}
+Put $M=\lambda/\eps$. For $0\le u\le M$, $\eps u\le\lambda$,
+so Taylor's formula gives
+\[
+ \frac{\sin(\eps u)}{\eps}=u+\OO(\eps^2u^3),\qquad
+ 1+\frac{\sin^2(\eps u)}{\eps^2}
+ =(1+u^2)\bigl[1+\OO(\eps^2u^2)\bigr].
+\]
+The relative error is uniformly small because $\eps^2u^2\le\lambda^2$.
+After taking the reciprocal, the absolute error inside the scaled
+integral is $\OO(\eps^2u^2/(1+u^2))=\OO(\eps^2)$. Hence
+\begin{align*}
+ I_{\rm local}
+ &=\frac1\eps\int_0^M\frac{du}{1+u^2}+\OO(\lambda)\\
+ &=\frac{\pi}{2\eps}-\frac1\lambda
+   +\OO\!\left(\lambda+\frac{\eps^2}{\lambda^3}\right).
+\end{align*}
+Indeed, the omitted tail is
+$\int_M^\infty(u^{-2}+\OO(u^{-4}))\,du=M^{-1}+\OO(M^{-3})$.
+
+\paragraph{Global contribution.}
+On $[\lambda,\pi/4]$, $\sin\theta$ is comparable to $\theta$, and
+\[
+ \frac1{\eps^2+\sin^2\theta}
+ =\frac1{\sin^2\theta}+\OO(\eps^2\theta^{-4}).
+\]
+Integrating the error gives $\OO(\eps^2/\lambda^3)$. To see where
+the constant comes from, subtract the common singular term
+$1/\theta^2$. The difference is bounded at zero, and
+\[
+ \int_0^{\pi/4}\left(\frac1{\sin^2\theta}-\frac1{\theta^2}\right)d\theta
+ =\left[-\cot\theta+\frac1\theta\right]_0^{\pi/4}=\frac4\pi-1 .
+\]
+Replacing the lower limit by $\lambda$ changes this by $\OO(\lambda)$.
+Adding back $\int_\lambda^{\pi/4}\theta^{-2}\,d\theta
+=1/\lambda-4/\pi$ gives
+\[
+ I_{\rm global}=\frac1\lambda-1+
+ \OO\!\left(\lambda+\frac{\eps^2}{\lambda^3}\right).
+\]
+The two $1/\lambda$ terms cancel. Choose
+$\eps^{2/3}\ll\lambda\ll1$, for example $\lambda=\sqrt\eps$.
+Both errors then tend to zero, so the constant is determined:
+\[
+ \boxed{I(\eps)=\frac{\pi}{2\eps}-1+o(1).}
+\]
+\edit{Check and notation (photos 4--7)}{The additive remainder makes
+the constant term meaningful. Independently, $t=\tan\theta$ gives
+$I=\int_0^1[\eps^2+(1+\eps^2)t^2]^{-1}dt
+=\arctan(\sqrt{1+\eps^2}/\eps)/(\eps\sqrt{1+\eps^2})$.
+Expanding the arctangent at infinity gives the same two terms with
+error $\OO(\eps)$.}
+
+\subsection{An algebraic endpoint: which region dominates?}
+{\small\color{gray}Lesson photographs 7 and 2.}\par
+For fixed $\alpha>0$, consider
+\[
+ J_\alpha(\eps)=\int_0^\infty\frac{dx}{(2+x)(x+\eps)^\alpha}.
+\]
+The tail behaves as $x^{-1-\alpha}$, so the integral converges for
+each $\eps>0$. At fixed $x>0$ the global approximation to the integrand
+is $1/[(2+x)x^\alpha]$. On the local scale $x=\eps u$, it is
+$1/[2(x+\eps)^\alpha]$. The sketch in photo 2 shows where they meet:
+both reduce to $1/(2x^\alpha)$ for $\eps\ll x\ll1$.
+
+\paragraph{Global dominance for $0<\alpha<1$.}
+The global approximation is integrable at zero and bounds the original
+integrand from above. Dominated convergence therefore gives
+\[
+ J_\alpha(\eps)\longrightarrow
+ \int_0^\infty\frac{dx}{(2+x)x^\alpha}.
+\]
+The shrinking interval $0\le x\le C\eps$, for fixed $C>0$, contributes
+only $\OO(\eps^{1-\alpha})$.
+
+\paragraph{Local dominance for $\alpha>1$.}
+Rescaling the whole integral gives
+\[
+ \eps^{\alpha-1}J_\alpha(\eps)
+ =\int_0^\infty\frac{du}{(2+\eps u)(1+u)^\alpha}
+ \longrightarrow\frac12\int_0^\infty\frac{du}{(1+u)^\alpha}
+ =\frac1{2(\alpha-1)} .
+\]
+Here $\tfrac12(1+u)^{-\alpha}$ is an integrable upper bound.
+Thus $J_\alpha(\eps)\sim\eps^{1-\alpha}/[2(\alpha-1)]$.
+
+\subsection{The borderline exponent: matching logarithms}
+{\small\color{gray}Lesson photographs 2, 1 and 3.}\par
+At $\alpha=1$ the global approximation has a logarithmically divergent
+integral at zero, and the local approximation has one at infinity in
+$u$. In the overlap, $dx/(2x)$ gives the same contribution on each
+interval $[x,2x]$. As $\eps$ decreases, these intervals accumulate
+between the local and global scales. Split at $\eps\ll\lambda\ll1$
+to recover both the logarithm and the finite constant.
+
+\paragraph{Local contribution.}
+Since $(2+x)^{-1}=\tfrac12+\OO(x)$ on $[0,\lambda]$, the integrated
+error is bounded by a constant times
+$\int_0^\lambda x/(x+\eps)\,dx\le\lambda$. Thus
+\[
+ J_{\rm local}
+ =\tfrac12\ln\frac{\lambda+\eps}{\eps}+\OO(\lambda)
+ =\tfrac12\ln\frac{\lambda}{\eps}+\OO(\lambda+\eps/\lambda).
+\]
+
+\paragraph{Global contribution.}
+On $[\lambda,\infty)$, $(x+\eps)^{-1}=x^{-1}+\OO(\eps/x^2)$.
+After multiplication by $(2+x)^{-1}$ and integration the error is
+$\OO(\eps/\lambda)$. The source splits the leading integral at $1$.
+Using $1/[x(2+x)]=\tfrac12(1/x-1/(2+x))$ gives
+\begin{align*}
+ \int_\lambda^1\frac{dx}{x(2+x)}
+ &=\tfrac12\bigl[-\ln3-\ln\lambda+\ln(2+\lambda)\bigr],\\
+ \int_1^\infty\frac{dx}{x(2+x)}&=\tfrac12\ln3 .
+\end{align*}
+The $\ln3$ terms cancel. Hence
+$J_{\rm global}=\tfrac12\ln(2/\lambda)+\OO(\lambda+\eps/\lambda)$.
+Adding the local term cancels $\ln\lambda$ and yields
+\[
+ \boxed{J_1(\eps)=\tfrac12\ln(1/\eps)+\tfrac12\ln2+o(1).}
+\]
+\edit{Reconstruction and check (photos 1--3)}{The local calculation
+supplies the step between the overlap sketch and the final sum.
+The cutoff-dependent logarithm in photo 3 belongs to the local
+piece. Partial fractions in the original integral give
+$J_1(\eps)=\ln(2/\eps)/(2-\eps)$ for $0<\eps<2$, confirming the
+constant and sharpening the remainder to $\OO(\eps\ln(1/\eps))$.}
+
+\paragraph{Next topic: the Laplace transform.}
+Photo 3 closes with the integral
+$\mathcal L f(x)=\int_0^\infty f(t)e^{-xt}\,dt$.
+The factor $e^{-xt}$ suggests the endpoint scale $t=u/x$ for large
+positive $x$, just as the preceding examples suggested $x=\eps u$.
+
 \appendix
 \section{Editorial register and remaining uncertainties}
-All 33 source pages were read visually across the two editions. The following list records
+The sources comprise 33 scanned pages and seven supplementary photographs. The following list records
 substantive departures from the handwriting; minor spelling,
 punctuation, dummy-index changes, and routine alignment are not listed.
 \begingroup\small
@@ -1200,8 +1349,13 @@ punctuation, dummy-index changes, and routine alignment are not listed.
  justified the remainders for the Gaussian, exponential and gamma integrals.
  \item Pages 31--33: checked the cutoff proof, corrected the local tail
  coefficient and retained the order-$\eps$ term in the combined expansion.
+ \item Supplementary photos 4--7: retained the classwork's splitting
+ argument and verified the constant $-1$ by an exact change of variables.
+ \item Supplementary photos 7, 2, 1 and 3: supplied convergence
+ arguments for the two power-law regimes and reconstructed the local
+ logarithm at $\alpha=1$. Photo 3 then introduces the Laplace transform.
 \end{enumerate}
-The three qualitative source sketches (two-root logarithmic equation,
+The three qualitative sketches in the source PDF (two-root logarithmic equation,
 two-root exponential equation, and narrow hyperbolic peak) are
 described in the corresponding text rather than reproduced as images.
 No mathematical content is inferred from their drawing scale.
