@@ -1,5 +1,5 @@
 % Compile: pdflatex guy_notes.tex (twice for the contents).
-% Source: guy_notes_26_11_26.pdf, all 33 pages.
+% Source: notes from guy 06_12_26.pdf, 43 pages.
 % Supplement: seven next-lesson photographs, numbered in upload order.
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
@@ -27,19 +27,9 @@
 \numberwithin{equation}{section}
 \title{Asymptotic Methods\\\large Guy's Handwritten Notes: Edited LaTeX Transcription}
 \author{Guy's course notes, with supplementary class notes}
-\date{Edition of 29 November 2026}
+\date{Edition of 6 December 2026}
 \begin{document}
 \maketitle
-\begin{abstract}
-An edited mathematical transcription of all 33 pages of
-\texttt{guy\_notes\_26\_11\_26.pdf} and seven photographs from the next
-lesson. Photograph numbers refer to upload order. The order of topics and worked
-examples follows the source. English and layout have been cleaned up;
-repeated algebra has occasionally been combined. Blue editorial notes
-identify substantive corrections, deductions, added hypotheses, and
-unresolved notation. Source-page markers support comparison with the original.
-This is an edited study edition, not a diplomatic, symbol-for-symbol copy.
-\end{abstract}
 \tableofcontents
 \section*{Reading this edition}
 \addcontentsline{toc}{section}{Reading this edition}
@@ -1147,6 +1137,8 @@ the source's conjectured $\OO(\eps^2)$ error, with next term
 $-\eps^2/4$.}
 
 \section{Splitting integrals at a singular endpoint}
+{\small\color{gray}Page 34 of Guy's scan marks a missed lesson.
+This section follows the seven supplementary photographs, numbered in upload order.}\par
 \subsection{A trigonometric integral: the leading term and its correction}
 {\small\color{gray}Lesson photographs 4--7.}\par
 Find the first two terms as $\eps\to0^+$ of
@@ -1293,9 +1285,228 @@ $\mathcal L f(x)=\int_0^\infty f(t)e^{-xt}\,dt$.
 The factor $e^{-xt}$ suggests the endpoint scale $t=u/x$ for large
 positive $x$, just as the preceding examples suggested $x=\eps u$.
 
+\section{Laplace transforms and Watson's lemma}
+\subsection{A divergent expansion with a controlled remainder}
+\src{35}
+Consider $I(x)=\int_0^\infty e^{-xt}(1+t)^{-1}\,dt$ as $x\to+\infty$.
+The geometric series for $(1+t)^{-1}$ converges only for $|t|<1$.
+Why does integrating its terms nevertheless give an asymptotic expansion?
+For each fixed $n$, the substitution $u=xt$ gives
+\[
+ \int_0^\infty e^{-xt}t^n\,dt=\frac{\Gamma(n+1)}{x^{n+1}}.
+\]
+To justify the expansion, integrate by parts. The first step gives
+$I=x^{-1}-x^{-1}\int_0^\infty e^{-xt}(1+t)^{-2}\,dt$.
+After $N+1$ steps one obtains the exact finite identity
+\[
+ I(x)=\sum_{n=0}^N\frac{(-1)^n n!}{x^{n+1}}+R_N(x),\qquad
+ R_N(x)=\frac{(-1)^{N+1}(N+1)!}{x^{N+1}}
+          \int_0^\infty\frac{e^{-xt}}{(1+t)^{N+2}}\,dt .
+\]
+The integral is at most $1/x$, so $|R_N|\le (N+1)!/x^{N+2}$.
+This proves the expansion to every fixed order. At any fixed $x>0$
+the ratio of successive term magnitudes is $(n+1)/x$, so the infinite
+series diverges.
+
+\subsection{An endpoint singularity and Watson's lemma}
+\src{35--36}
+What changes if the amplitude is singular at $t=0$? Consider
+\[
+ I(x)=\int_0^\infty\frac{e^{-xt}}{\sqrt t\,(2+\sin t)}\,dt .
+\]
+The effective width is $1/x$. On that scale $t^{-1/2}$ contributes
+a factor $\sqrt x$, suggesting a leading term of order $x^{-1/2}$.
+Since $(2+\sin t)^{-1}=\tfrac12-\tfrac14t+\OO(t^2)$, the first
+two moments give
+\[
+ I(x)=\frac{\Gamma(1/2)}{2x^{1/2}}
+      -\frac{\Gamma(3/2)}{4x^{3/2}}+\OO(x^{-5/2})
+ =\frac{\sqrt\pi}{2\sqrt x}\left(1-\frac1{4x}+\OO(x^{-2})\right).
+\]
+
+\begin{proposition}[Watson's lemma]
+Let $0<T\le\infty$. Suppose $f$ is continuous on $(0,T)$,
+$\int_0^T e^{-ct}|f(t)|\,dt<\infty$ for some real $c$, and
+$f(t)\sim\sum_{n\ge0}a_nt^{\alpha_n}$ as $t\to0^+$, with
+$-1<\alpha_0<\alpha_1<\cdots$. Then, as $x\to+\infty$,
+\[
+ \int_0^T e^{-xt}f(t)\,dt
+ \sim\sum_{n\ge0}a_n\frac{\Gamma(\alpha_n+1)}{x^{\alpha_n+1}}.
+\]
+\end{proposition}
+\begin{proof}
+Fix $N$ and $\eta>0$. On $0<t<\delta<T$, choose $\delta$ small enough
+that the remainder after term $N$ is bounded by $\eta t^{\alpha_N}$.
+Its integral is at most $\eta\Gamma(\alpha_N+1)x^{-\alpha_N-1}$.
+The part of the original integral above $\delta$ is bounded by
+\[
+ e^{-(x-c)\delta}\int_\delta^T e^{-ct}|f(t)|\,dt .
+\]
+Each of the finitely many retained monomials may likewise be integrated
+up to infinity with an exponentially small tail. The substitution $u=xt$
+gives the stated gamma factors. Letting $\eta$ tend to zero gives an
+$o(x^{-\alpha_N-1})$ remainder.
+\end{proof}
+\edit{Clarification (p.~36)}{The proof uses a fixed small cutoff for
+each requested accuracy. A moving cutoff such as $\lambda=x^{-1/2}$
+also makes the tail smaller than every inverse power. The condition
+$x\lambda\to\infty$ by itself does not give that rate.}
+
+\subsection{Binomial coefficients, half-integer gamma values and Gaussian moments}
+\src{37--38}
+From $\Gamma(1/2)=\sqrt\pi$ and the gamma recurrence,
+$\Gamma(k+1/2)=(2k-1)!!\,\sqrt\pi/2^k$, with $(-1)!!=1$.
+For $|z|<1$ write $(1+z)^r=\sum_{k\ge0}\binom rk z^k$, where
+$\binom rk=r(r-1)\cdots(r-k+1)/k!$. For nonintegral $r$ the
+reflection identity $\Gamma(w)\Gamma(1-w)=\pi/\sin(\pi w)$ gives
+\[
+ \binom rk=\frac{\Gamma(r+1)}{k!\,\Gamma(r-k+1)}
+ =\frac{(-1)^k\Gamma(k-r)}{k!\,\Gamma(-r)} .
+\]
+In particular $(1-t)^{-1/2}=\sum_{k\ge0}(2k-1)!!\,t^k/(2^k k!)$.
+For the real integral with $0<t<1$, Watson's lemma now gives
+\[
+ \int_0^1 e^{-xt}\sqrt{\frac{t}{1-t}}\,dt
+ \sim\frac{\sqrt\pi}{2}\sum_{k=0}^\infty
+ \frac{(2k-1)!!(2k+1)!!}{4^k k!\,x^{k+3/2}} .
+\]
+\edit{Interpretation (p.~38)}{The scan gives infinity as the upper
+limit, although $(1-t)^{-1/2}$ needs a complex branch for $t>1$.
+The displayed real version stops at the integrable singularity $t=1$.
+Either fixed complex determination beyond $1$ adds an exponentially
+small tail and gives the same algebraic expansion.}
+
+For the Gaussian calculations below put $s=u^2$. For $p>-1$,
+\[
+ \int_0^\infty e^{-u^2}u^p\,du=\tfrac12\Gamma((p+1)/2).
+\]
+For $p=2k$ this is $(2k-1)!!\sqrt\pi/2^{k+1}$, and for $p=2k+1$
+it is $k!/2$.
+\edit{Correction (p.~38)}{The half-line second moment ($p=2$) is
+$\sqrt\pi/4$. The value $\sqrt\pi/2$ applies to the full real line.}
+
+\section{Laplace's method}
+\subsection{Where does the integral concentrate?}
+\src{38--41}
+Consider $I(x)=\int_a^b f(t)e^{x\phi(t)}\,dt$. Assume for now a finite
+interval, smooth real phase, continuous amplitude and a unique global
+maximum $c$ of $\phi$, with $f(c)\ne0$. Away from a fixed neighborhood
+of $c$, $\phi(t)\le\phi(c)-\delta$ for some $\delta>0$. Near $c$,
+choose a scale on which $x[\phi(t)-\phi(c)]$ stays of order one.
+
+\paragraph{Nonstationary endpoint.} If $\phi'(c)\ne0$, a maximum
+requires either $c=a$ with $\phi'(a)<0$, or $c=b$ with $\phi'(b)>0$.
+Moving into the interval a distance $u/x$ gives the weight
+$e^{-|\phi'(c)|u}$. Integrating it gives
+$I(x)\sim f(c)e^{x\phi(c)}/(x|\phi'(c)|)$.
+
+\paragraph{Quadratic maximum.} If $\phi'(c)=0$ and
+$q=-\phi''(c)>0$, then $t=c+u/\sqrt x$ gives a Gaussian
+$e^{-qu^2/2}$. For an interior maximum, integrating on both sides gives
+\[
+ \boxed{I(x)\sim f(c)e^{x\phi(c)}\sqrt{\frac{2\pi}{xq}}.}
+\]
+A stationary endpoint with the same curvature gives half this value,
+because only one side of the Gaussian lies in the interval.
+
+\subsection{An endpoint example with a cubic correction}
+\src{40--41}
+For $I(x)=\int_0^{\pi/2} e^{-x\tan t}\,dt$ the maximum of $-\tan t$
+is at zero. To find two terms, set $u=xt$ and use
+$\tan t=t+t^3/3+\OO(t^5)$. Split at $\lambda=x^{-1/2}$, so that
+$x^{-1}\ll\lambda\ll x^{-1/3}$. On $t\ge\lambda$, $\tan t\ge t$
+makes the tail exponentially small in $\sqrt x$. On $t\le\lambda$,
+$xt^3$ is uniformly small and
+\[
+ e^{-x\tan(u/x)}
+ =e^{-u}\left[1-\frac{u^3}{3x^2}
+            +\OO\!\left(\frac{u^5+u^6}{x^4}\right)\right].
+\]
+The polynomial error has a finite exponential moment. Extending the
+retained moments to infinity gives
+\[
+ I(x)=\frac1x\left[1-\frac{\Gamma(4)}{3x^2}+\OO(x^{-4})\right]
+     =\frac1x-\frac2{x^3}+\OO(x^{-5}).
+\]
+\edit{Check (pp.~40--41)}{The cubic power of $u$ gives the factor
+$3!$. Independently, $v=\tan t$ gives the Laplace transform of
+$(1+v^2)^{-1}=1-v^2+\OO(v^4)$, with the same two coefficients.}
+
+\subsection{Two terms at an interior maximum}
+\src{42}
+Let $I(x)=\int_0^\pi(1+t^2)e^{x\sin t}\,dt$. Put $c=\pi/2$,
+$h=t-c$, and $A=1+\pi^2/4$. Then
+\[
+ \sin t=1-\tfrac12h^2+\tfrac1{24}h^4+\OO(h^6),\qquad
+ 1+t^2=A+\pi h+h^2.
+\]
+The $\pi h$ term integrates to zero by symmetry even before expansion.
+With $h=u/\sqrt x$, the first two even terms are
+\[
+ I(x)=\frac{e^x}{\sqrt x}\left\{
+ \int_{-\infty}^{\infty} e^{-u^2/2}
+ \left[A+\frac{u^2+A u^4/24}{x}\right]du+\OO(x^{-2})\right\}.
+\]
+For example, on $|u|\le x^{1/12}$ the exponential Taylor remainder
+after the quartic correction is bounded by a constant times
+$e^{-u^2/2}(u^6+u^8)/x^2$; the omitted tails decay faster than any
+inverse power after factoring out $e^x/\sqrt x$.
+The Gaussian moments of orders $0,2,4$ are $\sqrt{2\pi}$ times
+$1,1,3$, respectively. Thus
+\[
+ \boxed{I(x)=e^x\sqrt{\frac{2\pi}{x}}
+      \left[A+\frac{1+A/8}{x}+\OO(x^{-2})\right].}
+\]
+\edit{Reconstruction (p.~42)}{The scan lists the three moments.
+The coefficient $1+A/8$ combines the quadratic term in the amplitude
+with the quartic correction to the phase.}
+
+\subsection{When the amplitude vanishes at the maximum}
+\src{42--43}
+Suppose $c$ is a unique nondegenerate interior maximum and
+$f(c)=0$, $f'(c)\ne0$, with $f,\phi$ smooth. Again put
+$q=-\phi''(c)>0$ and $u=\sqrt x(t-c)$. The apparent leading
+integrand $f'(c)u e^{-qu^2/2}$ is odd. To obtain an even term,
+keep both the quadratic amplitude and the cubic phase correction:
+\[
+ \left(\frac{f'(c)u}{\sqrt x}+\frac{f''(c)u^2}{2x}+\cdots\right)
+ \left(1+\frac{\phi'''(c)u^3}{6\sqrt x}+\cdots\right).
+\]
+At order $1/x$ the even terms are $f''(c)u^2/2$ and
+$f'(c)\phi'''(c)u^4/6$, each divided by $x$. Integrating yields
+\[
+ I(x)=\frac{e^{x\phi(c)}}{x^{3/2}}\sqrt{\frac{2\pi}{q}}
+ \left[\frac{f''(c)}{2q}+
+       \frac{f'(c)\phi'''(c)}{2q^2}+o(1)\right].
+\]
+\edit{Reconstruction (p.~43)}{The two products are marked in the scan
+and the calculation is left as an exercise. The displayed coefficient
+is leading only when it is nonzero. If the amplitude is odd and the
+phase is even about $c$ on a symmetric interval, the integral vanishes.}
+
+\subsection{A maximum that moves toward the endpoint}
+\src{43}
+For $I(x)=\int_0^\infty e^{-1/t-xt}\,dt$, the factor $e^{-1/t}$ is
+smaller than every power as $t\to0^+$. To locate the dominant region,
+balance $1/t$ with $xt$, giving $t=s/\sqrt x$. Then
+\[
+ I(x)=x^{-1/2}\int_0^\infty e^{\sqrt x\,\phi(s)}\,ds,\qquad
+ \phi(s)=-s-1/s .
+\]
+The large parameter is now $\sqrt x$. The maximum is fixed at $s=1$,
+where $\phi(1)=-2$, $\phi'(1)=0$ and $\phi''(1)=-2$.
+The identity $s+1/s-2=(s-1)^2/s$ shows the quadratic decay there
+and the suppression of both tails. The Gaussian scale is
+$s=1+x^{-1/4}u$, giving
+\[
+ \boxed{I(x)\sim \sqrt\pi\,x^{-3/4}e^{-2\sqrt x}.}
+\]
+In the original variable the maximum sits at $x^{-1/2}$ and its width
+is of order $x^{-3/4}$.
+
 \appendix
 \section{Editorial register and remaining uncertainties}
-The sources comprise 33 scanned pages and seven supplementary photographs. The following list records
+The sources comprise 43 scanned pages and seven supplementary photographs. The following list records
 substantive departures from the handwriting; minor spelling,
 punctuation, dummy-index changes, and routine alignment are not listed.
 \begingroup\small
@@ -1354,6 +1565,12 @@ punctuation, dummy-index changes, and routine alignment are not listed.
  \item Supplementary photos 7, 2, 1 and 3: supplied convergence
  arguments for the two power-law regimes and reconstructed the local
  logarithm at $\alpha=1$. Photo 3 then introduces the Laplace transform.
+ \item Pages 35--38: supplied finite-remainder bounds, clarified the
+ integration interval at the square-root singularity, and corrected the
+ half-line second Gaussian moment.
+ \item Pages 39--43: retained the cubic term for the tangent example,
+ fixed the sign of the exponential prefactor at an interior maximum,
+ and completed the two Gaussian-moment calculations.
 \end{enumerate}
 The three qualitative sketches in the source PDF (two-root logarithmic equation,
 two-root exponential equation, and narrow hyperbolic peak) are
