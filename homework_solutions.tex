@@ -280,13 +280,188 @@ Thus the minimal answer is
 \]
 \end{answer}
 
+\homework{2}
+\textit{Source: \texttt{homework2.pdf}, Exercise examples \#2,
+Fall 2026--2027.}
+
+\begin{question}
+For the Airy equation $y''=xy$, show that as $x\to-\infty$ there are
+solutions of the form
+$y_\pm(x)\sim b^\pm(-x)^{-1/4}\exp[\pm\tfrac23 i(-x)^{3/2}]$,
+where $b^\pm$ are constants.
+\end{question}
+\begin{answer}
+Put $t=-x>0$ and $Y(t)=y(-t)$. The second derivative keeps its sign,
+so the equation becomes $Y''+tY=0$. Seek an oscillation
+$Y=A(t)e^{i\phi(t)}$. Substitution gives
+\[
+ A''+i(2A'\phi'+A\phi'')+\bigl(t-(\phi')^2\bigr)A=0 .
+\]
+Choose $\phi'=\pm\sqrt t$ to cancel the last term. The imaginary
+term vanishes when $(A^2\phi')'=0$, so $A$ is proportional to
+$t^{-1/4}$. Integration gives $\phi=\pm\tfrac23 t^{3/2}$ up to a
+constant phase, which can be absorbed into $b^\pm$. Hence
+\[
+ \boxed{y_\pm(x)\sim b^\pm(-x)^{-1/4}
+   \exp\!\left(\pm i\,\tfrac23(-x)^{3/2}\right).}
+\]
+
+\textbf{Why actual solutions have these asymptotics.}
+Set $s=\tfrac23t^{3/2}$ and $Y=t^{-1/4}v(s)$. The exact transformed
+equation is $v''+v=-q(s)v$, where $q(s)=5/(36s^2)$ and primes now
+denote $s$ derivatives. For either sign, solve
+\[
+ v_\pm(s)=e^{\pm is}
+    -\int_s^\infty\sin(\sigma-s)\,q(\sigma)v_\pm(\sigma)\,d\sigma .
+\]
+On bounded functions on $[S,\infty)$ the integral operator has norm
+at most $\int_S^\infty q(\sigma)\,d\sigma=5/(36S)<1$ for large $S$.
+Iteration therefore gives a bounded solution. Differentiating twice
+recovers the transformed equation, and the tail bound gives
+$v_\pm=e^{\pm is}+O(s^{-1})$. This verifies the two branches with
+relative error $O((-x)^{-3/2})$. Multiplication by a nonzero constant
+sets the normalization of each branch.
+\end{answer}
+
+\clearpage
+\begin{question}
+Consider $y''=x^{-1/2}y^{3/2}$ on $x>0$. Verify that $y_e=144/x^3$
+is an exact solution. For another solution with $y\sim y_e$ as
+$x\to+\infty$, find the first relative correction and explain why
+its coefficient cannot be fixed by local analysis.
+\end{question}
+\begin{answer}
+Direct substitution gives $y_e''=12\cdot144x^{-5}=1728x^{-5}$
+and $x^{-1/2}y_e^{3/2}=144^{3/2}x^{-5}=1728x^{-5}$.
+To expose the correction, set $y=144x^{-3}(1+u)$, so $u\to0$.
+The exact equation for $u$ and its expansion are
+\[
+ x^2u''-6xu'=12\bigl[(1+u)^{3/2}-(1+u)\bigr]=6u+O(u^2).
+\]
+In the linear part try $u=x^m$. The indicial equation gives
+\[
+ m(m-1)-6m-6=0,\qquad m_\pm=\frac{7\pm\sqrt{73}}2 .
+\]
+The positive root gives a growing relative perturbation and is excluded
+by $y/y_e\to1$. Writing $r=-m_-=(\sqrt{73}-7)/2$ gives the expansion
+\[
+ \boxed{y(x)=\frac{144}{x^3}
+   \left[1+C x^{-r}+o(x^{-r})\right].}
+\]
+The condition at infinity removes one mode and leaves the amplitude
+$C$ of the decaying mode free. An additional datum is needed to fix it.
+
+\textbf{Why the nonlinear terms preserve the exponent.}
+Write $t=\ln x$ and $U(t)=u(e^t)$. Then
+$\ddot U-7\dot U=F(U)$ with $F(U)=6U+O(U^2)$.
+If $U\to0$, integration of $(e^{-7t}\dot U)'=e^{-7t}F(U)$ gives
+\[
+ \dot U(t)=-\int_t^\infty e^{-7(s-t)}F(U(s))\,ds\longrightarrow0 .
+\]
+The integration constant multiplying $e^{7t}$ in $\dot U$ must vanish
+because $U$ tends to zero. Thus $(U,\dot U)$ approaches the saddle
+at the origin. Its eigenvalues are $m_\pm$. By the stable manifold
+theorem the converging trajectories lie on a smooth curve tangent to
+$\dot U=-rU$, hence $\dot U=-rU+O(U^2)$ there. On a nonzero trajectory
+this gives $(\ln|U|)'=-r+O(U)$. First it yields
+$|U|=O(e^{-rt/2})$, so the error $O(U)$ is integrable. A second
+integration shows that $e^{rt}U$ has a finite nonzero limit $C$.
+The equilibrium itself gives the exact solution with $C=0$.
+\end{answer}
+
+\clearpage
+\begin{question}
+Find the first two terms for solutions of $y''=xy-1$ that decay as
+$x\to+\infty$. Why are the terms of their asymptotic power series
+independent of the initial condition?
+\end{question}
+\begin{answer}
+Rewrite the equation as $y=x^{-1}+x^{-1}y''$. This suggests starting
+with $x^{-1}$ and successively differentiating twice and dividing by $x$.
+Each iteration lowers the power by three. Inserting
+$y\sim\sum_{n\ge0} a_n x^{-1-3n}$ and matching powers gives
+\[
+ a_0=1,\qquad a_{n+1}=(3n+1)(3n+2)a_n .
+\]
+In particular $a_1=2$. Thus every decaying solution has the expansion
+through two terms
+\[
+ \boxed{y(x)=\frac1x+\frac{2}{x^4}+O(x^{-7}).}
+\]
+
+\textbf{Error check.} Set $P=x^{-1}+2x^{-4}$ and $L=-d^2/dx^2+x$.
+Then $LP=1-40x^{-6}$, so $w=y-P$ satisfies $Lw=40x^{-6}$ and
+$w\to0$. To bound $w$, observe that
+$L(Kx^{-7})=Kx^{-6}(1-56x^{-3})$. Choose $R$ large enough that
+the parenthesis is at least $1/2$ for $x\ge R$, then choose
+$K\ge80$ large enough that $|w(R)|\le KR^{-7}$.
+Both $Kx^{-7}\pm w$ are nonnegative at $R$, tend to zero at infinity,
+and have nonnegative image under $L$. A negative interior minimum
+would make their image under $L$ negative there. Thus
+$|w(x)|\le Kx^{-7}$ for $x\ge R$.
+
+\textbf{Where the initial condition enters.}
+The difference of two decaying solutions satisfies $z''=xz$ and also
+decays. Of the two homogeneous Airy modes, $\operatorname{Bi}(x)$
+grows, while
+\[
+ \operatorname{Ai}(x)\sim\frac{x^{-1/4}}{2\sqrt\pi}
+                       e^{-2x^{3/2}/3}.
+\]
+The difference is therefore $C\operatorname{Ai}(x)$, which is smaller
+than every inverse power of $x$. Initial conditions compatible with
+decay can change $C$, but all the algebraic coefficients are fixed by
+the forcing and the recurrence above.
+\end{answer}
+
+\clearpage
+\begin{question}
+Consider $y'-y/x=\cos x/x^2$. (a) Show that all three pairwise
+dominant balances are inconsistent as $x\to0$. (b) Show that
+$y(x)\sim-1/(2x)$ independently of the initial condition.
+\end{question}
+\begin{answer}
+\textbf{(a) Test the omitted term in each balance.}
+Since $\cos x=1+O(x^2)$, the forcing has leading term $x^{-2}$.
+\begin{enumerate}
+ \item Balancing $y'$ with $y/x$ gives the reduced solution $y=Cx$.
+ Both retained terms are bounded, whereas the omitted forcing grows
+ as $x^{-2}$.
+ \item Balancing $y'$ with the forcing gives $y'\sim x^{-2}$, hence
+ $y\sim-1/x$. Then the omitted $-y/x\sim x^{-2}$ is of leading order.
+ \item Balancing $-y/x$ with the forcing gives the reduced solution
+ $y=-\cos x/x$. Its derivative is $\sin x/x+\cos x/x^2\sim x^{-2}$.
+ Thus dropping the derivative also loses a leading term.
+\end{enumerate}
+
+\textbf{(b) Retain all three terms.}
+With $y=A/x$, the two terms on the left contribute equally:
+\[
+ y'-y/x=-2A/x^2 .
+\]
+Matching the forcing gives $A=-1/2$. To check that every solution
+has this leading coefficient, divide the original equation by $x$:
+\[
+ \left(\frac{y}{x}\right)'=\frac{\cos x}{x^3}
+      =x^{-3}-\tfrac12 x^{-1}+O(x).
+\]
+Integrating on either side of zero and multiplying by $x$ gives
+\[
+ y(x)=-\frac1{2x}-\frac{x}{2}\ln|x|+Cx+O(x^3),
+ \qquad \boxed{y(x)\sim-\frac1{2x}.}
+\]
+The homogeneous term $Cx$ carries the initial condition and is
+$o(1/x)$. The constants on the two sides of the singular point may
+be chosen independently.
+\end{answer}
+
 % =====================================================================
 % FUTURE ASSIGNMENTS
 % Uncomment and repeat this block for each new homework assignment.
 % Each \homework command starts a new page and resets question numbering.
 % Equations are numbered by assignment section.
 %
-% \homework{2}
+% \homework{3}
 % \begin{question}
 % Paste the next question here.
 % \end{question}
