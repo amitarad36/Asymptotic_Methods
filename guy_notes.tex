@@ -1,5 +1,5 @@
 % Compile: pdflatex guy_notes.tex (twice for the contents).
-% Source: notes from guy 06_12_26.pdf, 43 pages.
+% Source: notes from guy 13_12_26.pdf, 47 pages.
 % Supplement: seven next-lesson photographs, numbered in upload order.
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
@@ -27,7 +27,7 @@
 \numberwithin{equation}{section}
 \title{Asymptotic Methods\\\large Guy's Handwritten Notes: Edited LaTeX Transcription}
 \author{Guy's course notes, with supplementary class notes}
-\date{Edition of 6 December 2026}
+\date{Edition of 13 December 2026}
 \begin{document}
 \maketitle
 \tableofcontents
@@ -1504,9 +1504,185 @@ $s=1+x^{-1/4}u$, giving
 In the original variable the maximum sits at $x^{-1/2}$ and its width
 is of order $x^{-3/4}$.
 
+\subsection{A maximum that moves to infinity and Stirling's formula}
+\src{44--45}
+What if the maximum moves in the other direction? To obtain Stirling's
+formula, recall that $n!=\Gamma(n+1)$ and consider
+\[
+ \Gamma(x+1)=\int_0^\infty t^x e^{-t}\,dt
+            =\int_0^\infty e^{x\ln t-t}\,dt .
+\]
+Taking $\phi(t)=\ln t$ leaves us with no finite maximum. Instead,
+differentiate the whole exponent. Its derivative $x/t-1$ changes
+sign at $t=x$, so put $t=xs$. Then
+\[
+ \Gamma(x+1)=x^{x+1}\int_0^\infty e^{x\phi(s)}\,ds,\qquad
+ \phi(s)=\ln s-s .
+\]
+Now the maximum is fixed at $s=1$, where $\phi(1)=-1$,
+$\phi'(1)=0$ and $\phi''(1)=-1$. Thus $s-1$ is of order $x^{-1/2}$,
+or equivalently the width in $t$ is of order $\sqrt x$.
+
+Choose $\lambda=x^{-2/5}$ and put $s=1+u/\sqrt x$. For
+$|s-1|\le\lambda$ we have
+\[
+ x\phi(s)=-x-\tfrac12u^2+\OO(x\lambda^3).
+\]
+Since $x\lambda^3\to0$ and $\sqrt x\,\lambda\to\infty$, we obtain
+\[
+ \int_0^\infty e^{x\phi(s)}\,ds
+ \sim\frac{e^{-x}}{\sqrt x}
+ \int_{-\sqrt x\,\lambda}^{\sqrt x\,\lambda}e^{-u^2/2}\,du
+ \sim e^{-x}\sqrt{\frac{2\pi}{x}} .
+\]
+\edit{Clarification (p.~44)}{By concavity, the tangents at
+$1\pm\lambda$ bound the phase from above on the two tails. Their
+slopes have magnitude at least $\lambda/2$ and
+$\phi(1\pm\lambda)\le-1-\lambda^2/4$ for small $\lambda$.
+Integrating the two exponential bounds gives a total of at most
+$4e^{-x-x\lambda^2/4}/(x\lambda)$.}
+
+Multiplying by $x^{x+1}$ gives
+\[
+ \Gamma(x+1)\sim\sqrt{2\pi x}\,x^x e^{-x},\qquad
+ \boxed{n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n.}
+\]
+\newpage
+What does this give for $\Gamma(x)$? Replacing $x$ by $x-1$ and
+taking logarithms, we find
+\begin{align*}
+ \ln\Gamma(x)
+ &=(x-\tfrac12)\ln(x-1)-(x-1)+\tfrac12\ln(2\pi)+o(1)\\
+ &=(x-\tfrac12)\ln x-x+\tfrac12\ln(2\pi)+o(1),
+\end{align*}
+since $(x-\tfrac12)\ln(1-1/x)=-1+\OO(x^{-1})$. Thus
+$\Gamma(x)\sim x^x e^{-x}\sqrt{2\pi/x}$.
+\edit{Clarification (p.~45)}{The additive $o(1)$ in the logarithm
+preserves the factor $\sqrt{2\pi}$ on exponentiating.}
+
+\section{Fourier integrals}
+\subsection{Where do the oscillations cancel?}
+\src{45--46}
+For real $f$ and $\psi$ consider $I(x)=\int_a^b f(t)e^{ix\psi(t)}\,dt$
+as $x\to+\infty$.
+
+Here $|e^{ix\psi(t)}|=1$. How can the integral tend to zero?
+Where $\psi'\ne0$, the local period is about $2\pi/(x|\psi'|)$
+and successive half periods tend to cancel. The sketch on p.~45
+shows the oscillations slowing down near a maximum. We look for
+contributions from stationary points ($\psi'=0$) and the two ends.
+
+\begin{proposition}[Generalized Riemann--Lebesgue lemma]
+Suppose $\int_a^b|f(t)|\,dt<\infty$ and $\psi$ is continuously
+differentiable on $(a,b)$ with only finitely many stationary points.
+Then $I(x)\to0$ as $x\to+\infty$.
+\end{proposition}
+\begin{proof}
+Split at the stationary points. On each piece $J$ put $s=\psi(t)$.
+With the limits in increasing order the new amplitude satisfies
+\[
+ g(s)=\frac{f(t(s))}{|\psi'(t(s))|},\qquad
+ \int_{\psi(J)}|g(s)|\,ds=\int_J|f(t)|\,dt .
+\]
+Apply the ordinary Riemann--Lebesgue lemma to
+$\int_{\psi(J)}g(s)e^{ixs}\,ds$ on each piece.
+\end{proof}
+\edit{Clarification (p.~45)}{The scan rules out constant subintervals.
+Indeed, if $\psi=c$ on $J$, its contribution is
+$e^{ixc}\int_J f(t)\,dt$, of constant modulus. We use the stronger
+sufficient hypotheses above to justify splitting into finitely many
+intervals and changing variables.}
+
+\subsection{Contributions from the endpoints}
+\src{46}
+How fast does $I(x)$ tend to zero? Suppose $\psi,f/\psi'\in C^1[a,b]$
+and $\psi'\ne0$ throughout. Using $(e^{ix\psi})'=ix\psi'e^{ix\psi}$
+and integrating by parts gives
+\[
+ I(x)=\frac1{ix}\left\{
+ \left[\frac{f(t)}{\psi'(t)}e^{ix\psi(t)}\right]_a^b
+ -\int_a^b\left(\frac f{\psi'}\right)'e^{ix\psi(t)}\,dt\right\}.
+\]
+The last integral is $o(1)$ by the lemma. Hence
+\[
+ \boxed{I(x)=\frac1{ix}\left[
+ \frac{f(b)e^{ix\psi(b)}}{\psi'(b)}
+ -\frac{f(a)e^{ix\psi(a)}}{\psi'(a)}\right]+o(x^{-1}).}
+\]
+Both endpoints matter. At a stationary point the division by
+$\psi'$ may fail, so the same argument need not apply there.
+\edit{Clarification (p.~46)}{The endpoint terms may cancel for
+arbitrarily large $x$. For example, $f=1$ and $\psi(t)=t$ on $[0,1]$
+give $(e^{ix}-1)/(ix)$. This is why the error is written additively.}
+
+What if all the boundary terms vanish? Put $f_0=f$ and
+$f_{k+1}=(f_k/\psi')'$. If the integrations by parts are justified
+at every step and each $f_k$ is absolutely integrable, then
+\[
+ I(x)=\left(-\frac1{ix}\right)^N
+ \int_a^b f_N(t)e^{ix\psi(t)}\,dt=\OO(x^{-N})
+\]
+for every fixed $N$. For example, on the whole line,
+\[
+ \int_{-\infty}^{\infty}\frac{e^{i\omega t}}{1+t^2}\,dt
+ =\pi e^{-|\omega|}.
+\]
+\edit{Correction (p.~46)}{Repeated integration by parts gives decay
+faster than every inverse power. Exponential decay is a stronger
+conclusion. In this example it follows by closing the contour above
+for $\omega>0$ and below for $\omega<0$, picking up the pole at $i$
+or $-i$, respectively.}
+
+\subsection{Two terms for a square-root amplitude}
+\src{46--47}
+Consider
+\[
+ I(x)=\int_0^1 t^{1/2}e^{ixt}\,dt
+ =\frac1{ix}\left[e^{ix}-\frac12
+ \underbrace{\int_0^1 t^{-1/2}e^{ixt}\,dt}_{J(x)}\right].
+\]
+Since $t^{-1/2}$ is integrable, $J(x)=o(1)$ and
+$I(x)\sim e^{ix}/(ix)$. The first term comes entirely from $t=1$.
+Where does the second term come from?
+
+Another integration by parts in $J$ would give $t^{-3/2}$, which
+is not integrable at zero. Instead, put $s=xt$. Then
+\[
+ J(x)=x^{-1/2}\int_0^x s^{-1/2}e^{is}\,ds
+     =x^{-1/2}C+\OO(x^{-1}),\qquad
+ C=\int_0^\infty s^{-1/2}e^{is}\,ds .
+\]
+\edit{Reconstruction (p.~47)}{We can integrate by parts on the
+\emph{tail}. The boundary term at $x$ has magnitude $x^{-1/2}$ and
+the remaining integral is bounded by
+$\tfrac12\int_x^\infty s^{-3/2}\,ds=x^{-1/2}$. This proves convergence
+and gives the stated error after multiplication by $x^{-1/2}$.}
+
+To evaluate $C$, observe that $|e^{is}|=e^{-\operatorname{Im}s}$.
+Rotate the positive real axis through $\pi/2$ and put $s=i\eta$.
+On the principal branch $s^{-1/2}=e^{-i\pi/4}\eta^{-1/2}$, so
+\[
+ C=i e^{-i\pi/4}\int_0^\infty\eta^{-1/2}e^{-\eta}\,d\eta
+  =e^{i\pi/4}\Gamma(1/2)=e^{i\pi/4}\sqrt\pi .
+\]
+\edit{Justification (p.~47)}{Join the two rays by quarter circles
+of radii $r$ and $R$ in the first quadrant. The inner arc contributes
+$\OO(\sqrt r)$. On the outer arc the absolute value of the integral
+is at most $\sqrt R\int_0^{\pi/2}e^{-R\sin\theta}\,d\theta
+=\OO(R^{-1/2})$, since $\sin\theta\ge2\theta/\pi$ there.
+Thus both arcs disappear as $r\to0$ and $R\to\infty$.}
+
+Substituting in the first integration by parts gives
+\[
+ \boxed{I(x)=\frac{e^{ix}}{ix}
+ -\frac{\sqrt\pi\,e^{-i\pi/4}}{2x^{3/2}}+\OO(x^{-2}).}
+\]
+The endpoint $t=0$ contributes at order $x^{-3/2}$, even though its
+boundary term vanished in the first integration by parts.
+
 \appendix
 \section{Editorial register and remaining uncertainties}
-The sources comprise 43 scanned pages and seven supplementary photographs. The following list records
+The sources comprise 47 scanned pages and seven supplementary photographs. The following list records
 substantive departures from the handwriting; minor spelling,
 punctuation, dummy-index changes, and routine alignment are not listed.
 \begingroup\small
@@ -1571,10 +1747,17 @@ punctuation, dummy-index changes, and routine alignment are not listed.
  \item Pages 39--43: retained the cubic term for the tangent example,
  fixed the sign of the exponential prefactor at an interior maximum,
  and completed the two Gaussian-moment calculations.
+ \item Pages 44--45: bounded the tails in Stirling's formula and
+ retained an additive $o(1)$ in the logarithm of $\Gamma(x)$.
+ \item Pages 45--46: supplied sufficient hypotheses for the generalized
+ Riemann--Lebesgue lemma, allowed for endpoint cancellation and
+ distinguished decay to all algebraic orders from exponential decay.
+ \item Pages 46--47: estimated the oscillatory tail and justified the
+ contour rotation for the square-root amplitude.
 \end{enumerate}
-The three qualitative sketches in the source PDF (two-root logarithmic equation,
-two-root exponential equation, and narrow hyperbolic peak) are
-described in the corresponding text rather than reproduced as images.
+The sketches of the two-root logarithmic and exponential equations,
+the narrow hyperbolic peak, the oscillations near a stationary point
+and the contour rotation are described in the corresponding text.
 No mathematical content is inferred from their drawing scale.
 \endgroup
 \end{document}
