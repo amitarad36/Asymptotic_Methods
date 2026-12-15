@@ -455,13 +455,320 @@ $o(1/x)$. The constants on the two sides of the singular point may
 be chosen independently.
 \end{answer}
 
+\homework{3}
+\textit{Source: \texttt{homework3.pdf}, Exercise examples \#3,
+Spring 2026--2027.}
+
+\begin{question}
+Evaluate the first three terms of
+\[
+ I(r)=\int_0^\infty\frac{rx\,dx}{(r^2+x)^{3/2}(1+x)}
+ \qquad\text{as }r\to\infty .
+\]
+\end{question}
+\begin{answer}
+Expanding $(r^2+x)^{-3/2}$ at fixed $x$ would give a first term
+whose integral diverges. The factor $r^2+x$ suggests scaling
+$x=r^2t$. Write $\delta=r^{-2}$ and split $t/(t+\delta)$ to get
+\[
+ I(r)=\int_0^\infty\frac{t}{t+\delta}\frac{dt}{(1+t)^{3/2}}
+     =2-\delta J(\delta),\qquad
+ J(\delta)=\int_0^\infty\frac{dt}{(t+\delta)(1+t)^{3/2}} .
+\]
+The first term is simply $\int_0^\infty(1+t)^{-3/2}\,dt=2$.
+In $J$, setting $\delta=0$ would leave a $1/t$ singularity at
+zero. We therefore expect a logarithm in the correction.
+
+\textbf{Evaluate the correction.}
+Put $u=(1+t)^{-1/2}$ and $k=\sqrt{1-\delta}$, taking $r>1$.
+Then $dt=-2u^{-3}\,du$ and $t+\delta=(1-k^2u^2)/u^2$. Thus
+\begin{align*}
+ J(\delta)
+ &=2\int_0^1\frac{u^2}{1-k^2u^2}\,du
+ =\frac{2}{k^2}\left(\int_0^1\frac{du}{1-k^2u^2}-1\right)\\
+ &=\frac{2}{k^2}\left(\frac{1}{2k}\ln\frac{1+k}{1-k}-1\right).
+\end{align*}
+Since $(1-k)(1+k)=r^{-2}$, the half logarithm is exactly
+$\ln[r(1+k)]$. Now $k=1+O(r^{-2})$, so
+\[
+ J(\delta)=2\ln(2r)-2+O(r^{-2}\ln r).
+\]
+Substituting back gives the three terms in decreasing order of size,
+\[
+ \boxed{I(r)=2-\frac{2\ln r}{r^2}
+       +\frac{2(1-\ln 2)}{r^2}
+       +O\!\left(\frac{\ln r}{r^4}\right).}
+\]
+The negative logarithmic correction agrees with the exact bound
+$I(r)<2$ from the scaled integral.
+\end{answer}
+
+\clearpage
+\begin{question}
+Evaluate the first two terms as $m\nearrow1$ of the elliptic integral
+\[
+ K(m)=\int_0^{\pi/2}\frac{d\theta}{\sqrt{1-m^2\sin^2\theta}} .
+\]
+\end{question}
+\begin{answer}
+At $m=1$ the integrand becomes $\sec\theta$. The divergence comes
+from $\theta=\pi/2$, so put $t=\cos\theta$ to move this endpoint
+to zero. With $\delta=\sqrt{1-m^2}$ and $\alpha=\delta/m$ we obtain
+\[
+ K(m)=\frac1m\int_0^1
+ \frac{dt}{\sqrt{1-t^2}\sqrt{t^2+\alpha^2}} .
+\]
+The first factor $(1-t^2)^{-1/2}$ equals one at zero. Subtract
+this value and add it back to separate the singular integral:
+\[
+ mK(m)=\underbrace{\int_0^1\frac{dt}{\sqrt{t^2+\alpha^2}}}_{A(\alpha)}
+ +\underbrace{\int_0^1
+ \frac{(1-t^2)^{-1/2}-1}{\sqrt{t^2+\alpha^2}}\,dt}_{B(\alpha)} .
+\]
+
+\textbf{The logarithm.} The first integral is elementary,
+\[
+ A(\alpha)=\ln\frac{1+\sqrt{1+\alpha^2}}{\alpha}
+          =\ln\frac{2}{\alpha}+O(\alpha^2).
+\]
+
+\textbf{The constant.} The integrand of $B$ is nonnegative and
+bounded above by $[(1-t^2)^{-1/2}-1]/t$. This bound behaves like
+$t/2$ at zero and has only an integrable square-root singularity
+at one. By dominated convergence, followed by $t=\sin u$,
+\begin{align*}
+ \lim_{\alpha\downarrow0}B(\alpha)
+ &=\int_0^1\frac{(1-t^2)^{-1/2}-1}{t}\,dt
+ =\int_0^{\pi/2}\frac{1-\cos u}{\sin u}\,du\\
+ &=\int_0^{\pi/2}\tan(u/2)\,du
+ =\left[-2\ln\cos(u/2)\right]_0^{\pi/2}=\ln 2 .
+\end{align*}
+Thus $mK(m)=\ln(4m/\delta)+o(1)$. Since $1/m-1=O(\delta^2)$
+and $\delta^2\ln\delta\to0$, division by $m$ leaves the constant
+unchanged. The two terms are
+\[
+ \boxed{K(m)=-\tfrac12\ln(1-m^2)+\ln 4+o(1).}
+\]
+Equivalently, using $1-m^2=(1-m)(1+m)$, this is
+$-\tfrac12\ln(1-m)+\ln(2\sqrt2)+o(1)$.
+\end{answer}
+
+\clearpage
+\begin{question}
+Show that, as $\eps\downarrow0$,
+\[
+ I(\eps)=\int_0^1\frac{\ln x}{\eps+x}\,dx
+ =-\tfrac12\ln^2\eps-\frac{\pi^2}{6}+o(1).
+\]
+The sheet gives the hints
+\[
+ \int\frac{\ln u}{u}\,du=\tfrac12\ln^2u+C,\qquad
+ \int_0^1\frac{\ln u}{1+u}\,du
+ -\int_1^\infty\frac{\ln u}{u(1+u)}\,du=-\frac{\pi^2}{6}.
+\]
+\end{question}
+\begin{answer}
+The two terms in the denominator are comparable at $x=\eps$.
+Put $x=\eps u$ and write $L=1/\eps>1$. Then
+\[
+ I(\eps)=\ln\eps\,\ln(1+L)+\int_0^L\frac{\ln u}{1+u}\,du .
+\]
+On $1\le u\le L$, use $1/(1+u)=1/u-1/[u(1+u)]$. The first
+part integrates to $\tfrac12\ln^2L$. For the second part extend
+the upper limit to infinity and add back the tail. This gives
+\begin{align*}
+ \int_0^L\frac{\ln u}{1+u}\,du
+ &=\tfrac12\ln^2L+
+ \underbrace{\int_0^1\frac{\ln u}{1+u}\,du
+ -\int_1^\infty\frac{\ln u}{u(1+u)}\,du}_{-\pi^2/6}
+ +\int_L^\infty\frac{\ln u}{u(1+u)}\,du .
+\end{align*}
+Since $\ln(1+L)=\ln L+\ln(1+\eps)$ and $\ln\eps=-\ln L$,
+the two squared logarithms combine to give $-\tfrac12\ln^2 L$.
+The remaining error is
+\[
+ R=-\ln L\,\ln(1+\eps)+\int_L^\infty\frac{\ln u}{u(1+u)}\,du .
+\]
+In fact the two terms in $R$ partly cancel. Using
+$\int_L^\infty du/[u(1+u)]=\ln(1+1/L)$ we find
+\[
+ 0\le R=\int_L^\infty\frac{\ln(u/L)}{u(1+u)}\,du
+ \le\frac1L\int_1^\infty\frac{\ln v}{v^2}\,dv=\eps .
+\]
+Here the last integral equals one by integration by parts. Hence
+\[
+ \boxed{I(\eps)=-\tfrac12\ln^2\eps-\frac{\pi^2}{6}+O(\eps).}
+\]
+\end{answer}
+
+\homework{4}
+\textit{Source: \texttt{homework4.pdf}, Exercise examples \#4,
+Fall 2026--2027. Question 3 is discussed both as printed and with
+the derivative conditions applied to the phase.}
+
+\begin{question}
+Consider the Laplace transform
+\[
+ I(x)=\int_0^\infty\frac{e^{-xt}}{1+t}\,dt .
+\]
+Using repeated integration by parts, show that for $N=0,1,2,\ldots$,
+\begin{align*}
+ I(x)&=\sum_{n=0}^N\frac{(-1)^n n!}{x^{n+1}}+R_N(x),\\
+ R_N(x)&=\frac{(-1)^{N+1}(N+1)!}{x^{N+1}}
+ \int_0^\infty\frac{e^{-xt}}{(1+t)^{N+2}}\,dt .
+\end{align*}
+Deduce that $I(x)\sim\sum_{n=0}^\infty(-1)^n n!/x^{n+1}$
+as $x\to\infty$.
+\end{question}
+\begin{answer}
+For $x>0$ put $J_k(x)=\int_0^\infty e^{-xt}(1+t)^{-k}\,dt$,
+so $I=J_1$. Integrate the exponential and differentiate the
+remaining factor. The boundary term at infinity vanishes, giving
+\[
+ J_k(x)=\left[-\frac{e^{-xt}}{x(1+t)^k}\right]_0^\infty
+        -\frac{k}{x}J_{k+1}(x)
+       =\frac1x-\frac{k}{x}J_{k+1}(x).
+\]
+In particular,
+\[
+ I=\frac1x-\frac1x J_2
+  =\frac1x-\frac1{x^2}+\frac{2!}{x^2}J_3 .
+\]
+Each step increases the subscript by one and multiplies the
+remaining integral by $-k/x$. After $N+1$ steps this gives
+\[
+ I(x)=\sum_{n=0}^{N}\frac{(-1)^n n!}{x^{n+1}}
+   +\frac{(-1)^{N+1}(N+1)!}{x^{N+1}}J_{N+2}(x),
+\]
+which is the stated identity, including the case $N=0$.
+
+\textbf{Estimate the remainder.}
+Since $0<J_{N+2}\le\int_0^\infty e^{-xt}\,dt=1/x$,
+\[
+ |R_N(x)|\le\frac{(N+1)!}{x^{N+2}}=o(x^{-N-1})
+\]
+for each fixed $N$. This is precisely the remainder condition for
+\[
+ \boxed{I(x)\sim\sum_{n=0}^\infty\frac{(-1)^n n!}{x^{n+1}}.}
+\]
+The error has the sign of the first omitted term and is bounded
+by its magnitude. At fixed $x$ the ratio of successive magnitudes
+is $(n+1)/x$, so the infinite series diverges.
+\end{answer}
+
+\clearpage
+\begin{question}
+Obtain a two-term approximation as $x\to\infty$ for
+\[
+ I(x)=\int_0^\pi (1+t^2)e^{x\sin t}\,dt .
+\]
+\end{question}
+\begin{answer}
+The unique maximum of $\sin t$ occurs at $c=\pi/2$. Write
+$h=t-c$ and $A=1+\pi^2/4$. Then $\sin t=\cos h$ and
+$1+t^2=A+\pi h+h^2$. The term $\pi h$ integrates to zero
+on the symmetric interval, so exactly
+\[
+ I(x)=e^x\int_{-\pi/2}^{\pi/2}(A+h^2)e^{x(\cos h-1)}\,dh .
+\]
+Since $\cos h-1=-h^2/2+h^4/24+O(h^6)$, the contributing width
+is of order $x^{-1/2}$. Put $h=u/\sqrt x$. We need both the
+quadratic term in the amplitude and the quartic term in the phase,
+because each now contributes at relative order $1/x$:
+\begin{align*}
+ x(\cos h-1)&=-\frac{u^2}{2}+\frac{u^4}{24x}
+                +O\!\left(\frac{u^6}{x^2}\right),\\
+ (A+h^2)e^{x(\cos h-1)}
+ &=e^{-u^2/2}\left[A+\frac{u^2+Au^4/24}{x}
+              +O\!\left(\frac{u^6+u^8}{x^2}\right)\right].
+\end{align*}
+
+\textbf{Control the expansion.}
+On $|u|\le x^{1/12}$ the exponent correction is uniformly small,
+so the second line follows from $e^v=1+v+O(v^2)$. The polynomial
+in the error has a finite Gaussian integral. On the rest of the
+interval, $1-\cos h=2\sin^2(h/2)\ge 2h^2/\pi^2$ bounds the
+exponential by $e^{-2u^2/\pi^2}$. Thus the tails, including those
+added when extending the Gaussian moments to the whole line,
+are smaller than every inverse power of $x$.
+
+Write $M_j=\int_{-\infty}^\infty u^j e^{-u^2/2}\,du$.
+Integration by parts gives $M_2=M_0$ and $M_4=3M_2$, with
+$M_0=\sqrt{2\pi}$. Including $dh=du/\sqrt x$, we obtain
+\[
+ I(x)=\frac{e^x}{\sqrt x}
+ \left[A M_0+\frac{M_2+A M_4/24}{x}+O(x^{-2})\right].
+\]
+Hence the two terms are
+\[
+ \boxed{I(x)=e^x\sqrt{\frac{2\pi}{x}}\left[
+ 1+\frac{\pi^2}{4}+\frac{1}{x}\left(\frac98+\frac{\pi^2}{32}\right)
+ +O(x^{-2})\right].}
+\]
+\end{answer}
+
+\clearpage
+\begin{question}
+Consider the Laplace integral
+\[
+ I(x)=\int_a^b f(t)e^{x\phi(t)}\,dt ,
+\]
+where $\phi$ attains a global maximum at an interior point $t=c$.
+The sheet states that $f''(c)=0$ and $f^{(4)}(c)<0$.
+Obtain a leading-order approximation as $x\to\infty$.
+\end{question}
+\begin{answer}
+\textbf{As printed.} The rate at which $\phi(t)$ falls away from its
+maximum determines the width of the contributing region. Conditions
+on $f$ alone cannot determine this width. For example, take
+$f(t)=1-t^4$ on $[-1,1]$ and $c=0$. Then $f''(0)=0$ and
+$f^{(4)}(0)=-24$. For either $p=2$ or $p=4$ the phase
+$\phi(t)=-t^p$ has a unique maximum at zero. Putting $u=x^{1/p}t$,
+\[
+ \int_{-1}^1(1-t^4)e^{-xt^p}\,dt
+ \sim x^{-1/p}\int_{-\infty}^{\infty}e^{-u^p}\,du .
+\]
+Indeed the scaled amplitude tends to one and lies between zero and
+one. The two orders are $x^{-1/2}$ and $x^{-1/4}$, respectively,
+even though the amplitude is the same.
+
+\textbf{If the derivatives refer to the phase.}
+Suppose $\phi''(c)=0$ and $\phi^{(4)}(c)<0$. Assume $[a,b]$ is
+finite, $f$ and $\phi$ are continuous, $f(c)\ne0$, and $c$ is the
+unique global maximum with $\phi$ of class $C^4$ nearby.
+At an interior maximum $\phi'(c)=0$. Also $\phi'''(c)=0$, since
+a nonzero cubic term would change sign across $c$. Hence
+\[
+ \phi(c+h)=\phi(c)-q h^4+o(h^4),\qquad
+ q=-\frac{\phi^{(4)}(c)}{24}>0 .
+\]
+Put $u=(xq)^{1/4}h$. For fixed $u$ the scaled exponential
+$e^{x[\phi(c+h)-\phi(c)]}$ tends to $e^{-u^4}$. For sufficiently
+small $|h|$ it is bounded by $e^{-u^4/2}$, and outside this
+neighborhood $\phi\le\phi(c)-\eta$ for some $\eta>0$. Dominated
+convergence on the scaled neighborhood therefore gives
+\[
+ I(x)\sim\frac{f(c)e^{x\phi(c)}}{(xq)^{1/4}}
+ \int_{-\infty}^{\infty}e^{-u^4}\,du .
+\]
+By symmetry and the substitution $s=u^4$ on the positive half-line,
+the integral equals $2\Gamma(1/4)/4$. Thus
+\[
+ \boxed{I(x)\sim\frac{\Gamma(1/4)}{2}\,f(c)e^{x\phi(c)}
+ \left(\frac{24}{x|\phi^{(4)}(c)|}\right)^{1/4}.}
+\]
+If $f(c)=0$, the first nonvanishing contribution requires further
+local information. If there are several isolated maxima of the same
+height, their individual contributions must be added.
+\end{answer}
+
 % =====================================================================
 % FUTURE ASSIGNMENTS
 % Uncomment and repeat this block for each new homework assignment.
 % Each \homework command starts a new page and resets question numbering.
 % Equations are numbered by assignment section.
 %
-% \homework{3}
+% \homework{5}
 % \begin{question}
 % Paste the next question here.
 % \end{question}
