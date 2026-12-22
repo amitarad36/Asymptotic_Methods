@@ -1,5 +1,5 @@
 % Compile: pdflatex guy_notes.tex (twice for the contents).
-% Source: notes from guy 13_12_26.pdf, 47 pages.
+% Source: notes from guy 21_12_26.pdf, 54 pages.
 % Supplement: seven next-lesson photographs, numbered in upload order.
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
@@ -27,7 +27,7 @@
 \numberwithin{equation}{section}
 \title{Asymptotic Methods\\\large Guy's Handwritten Notes: Edited LaTeX Transcription}
 \author{Guy's course notes, with supplementary class notes}
-\date{Edition of 13 December 2026}
+\date{Edition of 21 December 2026}
 \begin{document}
 \maketitle
 \tableofcontents
@@ -1680,9 +1680,239 @@ Substituting in the first integration by parts gives
 The endpoint $t=0$ contributes at order $x^{-3/2}$, even though its
 boundary term vanished in the first integration by parts.
 
+\subsection{The method of stationary phase}
+\src{48--49}
+What changes if $\psi'(c)=0$? The endpoint formula divides by
+$\psi'$, and the oscillations slow down near $c$. Suppose that
+$f\in C^1[a,b]$, $\psi\in C^3[a,b]$ is real, and $c$ is the only
+stationary point, with $\tau=\psi''(c)\ne0$. Then
+\[
+ x\bigl[\psi(t)-\psi(c)\bigr]
+ =\tfrac12 x\tau(t-c)^2+\OO(x|t-c|^3).
+\]
+The phase changes by order one when $|t-c|$ is of order $x^{-1/2}$.
+This gives a wider contributing interval than the $x^{-1}$ scale at
+a nonstationary endpoint.
+
+\paragraph{Splitting at a stationary endpoint.}
+First take $c=a$. Split $I(x)=\int_a^b f(t)e^{ix\psi(t)}\,dt$
+at $a+\lambda$, where $x^{-1/2}\ll\lambda\ll x^{-1/3}$.
+On the outer interval we can integrate by parts. Near $a$,
+$\psi'(a+h)=\tau h+\OO(h^2)$, so $f/\psi'=\OO(h^{-1})$ and
+$(f/\psi')'=\OO(h^{-2})$. Thus the boundary terms and the remaining
+integral together give
+\[
+ I_{\rm outer}=\OO\!\left(\frac1{x\lambda}\right)=o(x^{-1/2}).
+\]
+In the local integral put $u=\sqrt x(t-a)$. Replacing $f$ by $f(a)$
+and the phase by its quadratic approximation gives
+\[
+ I_{\rm local}=\frac{f(a)e^{ix\psi(a)}}{\sqrt x}
+ \int_0^{\lambda\sqrt x}e^{i\tau u^2/2}\,du
+ +\OO(\lambda^2+x\lambda^4).
+\]
+\edit{Justification (p.~48)}{The amplitude error integrates to
+$\OO(\lambda^2)$. The inequality $|e^{iv}-1|\le |v|$ for real $v$
+bounds the integrated phase error by a constant times
+$\int_0^\lambda xh^3\,dh$. Choose $\lambda=x^{-2/5}$ so that both
+errors are $o(x^{-1/2})$. This choice also makes the outer estimate
+small enough.}
+
+\subsection{The Fresnel integral and the phase shift}
+\src{49--50}
+The integrand below has modulus one, yet its integral converges by
+oscillation. Integrating by parts using
+$(e^{i\tau u^2/2})'=i\tau u e^{i\tau u^2/2}$ bounds the tail from
+$R$ to infinity by $2/(|\tau|R)$. We may therefore replace the
+upper limit $\lambda\sqrt x$ above by infinity at leading order.
+
+To evaluate $F(\tau)=\int_0^\infty e^{i\tau u^2/2}\,du$, rotate
+the ray to $u=e^{i\alpha}v$. The real part of the exponent becomes
+$-\tfrac12\tau v^2\sin(2\alpha)$. Take $\alpha=\pi/4$ for $\tau>0$
+and $\alpha=-\pi/4$ for $\tau<0$. In either case
+\[
+ F(\tau)=e^{i\alpha}\int_0^\infty e^{-|\tau|v^2/2}\,dv
+ =e^{i\,\operatorname{sgn}(\tau)\pi/4}\sqrt{\frac{\pi}{2|\tau|}} .
+\]
+\edit{Correction and justification (pp.~49--50)}{For negative $\tau$
+the square root contains $|\tau|$. On the connecting arc of radius $R$,
+the integral is bounded in modulus by
+$R\int_0^{\pi/4}\exp[-|\tau|R^2\sin(2\theta)/2]\,d\theta=\OO(R^{-1})$,
+since $\sin(2\theta)\ge4\theta/\pi$ there.}
+
+At a stationary endpoint the contribution is $f(c)e^{ix\psi(c)}
+F(\tau)/\sqrt x$. At an interior point we split at $c$. Each side
+gives the same half integral because the quadratic phase is even.
+Consequently, for $a<c<b$,
+\[
+ \boxed{I(x)=f(c)\sqrt{\frac{2\pi}{x|\psi''(c)|}}\,
+  e^{i[x\psi(c)+\operatorname{sgn}(\psi''(c))\pi/4]}+o(x^{-1/2}).}
+\]
+The shift is $+\pi/4$ at a minimum and $-\pi/4$ at a maximum.
+If $f(c)=0$, the displayed coefficient vanishes and we need further
+terms to identify the leading contribution.
+
+\paragraph{Connection with steepest descent.}
+For a complex phase $\omega=\phi+i\psi$, suppose we can deform the
+contour $C$ to a path $C'$ through a saddle $c$ on which $\psi$ is
+constant and $\phi$ decreases away from $c$. Then
+\[
+ \int_C f(z)e^{x\omega(z)}\,dz
+ =e^{ix\psi(c)}\int_{C'}f(z)e^{x\phi(z)}\,dz .
+\]
+After parametrizing $C'$ the remaining integral has Laplace form.
+The Fresnel rotation illustrates this idea. The course gives only
+this outline of steepest descent.
+
+\section{Perturbation expansions and boundary layers}
+\subsection{A regular expansion that loses uniformity}
+\src{50}
+Consider $y'+(x-1)y^2=\eps$ with $y(0)=1$. On a fixed interval
+$0\le x\le L$, try $y=y_0+\eps y_1+\cdots$. Equating coefficients gives
+\begin{align*}
+ y_0'+(x-1)y_0^2&=0, & y_0(0)&=1,\\
+ y_1'+2(x-1)y_0y_1&=1, & y_1(0)&=0 .
+\end{align*}
+Since $(1/y_0)'=x-1$, write $D(x)=x^2-2x+2$ and obtain $y_0=2/D$.
+The coefficient of $y_1$ is $2D'/D$, so $(D^2y_1)'=D^2$ and
+\[
+ y_1(x)=\frac{\int_0^x D(s)^2\,ds}{D(x)^2}
+ =\frac{3x^5-15x^4+40x^3-60x^2+60x}{15(x^2-2x+2)^2}.
+\]
+\edit{Correction (p.~50)}{The linear term in the numerator is $+60x$.
+This gives $y_1'(0)=1$, as the first-order equation requires.}
+
+Can we use this expansion on the entire half-line? For large $x$,
+$y_0\sim2/x^2$ and $y_1\sim x/5$, so $\eps y_1/y_0\sim\eps x^3/10$.
+The terms become comparable on the scale $x=\ord(\eps^{-1/3})$.
+Regularity on each fixed interval therefore gives no uniform ordering
+on $[0,\infty)$.
+
+\subsection{An initial layer and its amplitude}
+\src{51--52}
+Consider the singularly perturbed initial-value problem
+\[
+ \eps y''+y'+y=0,\qquad y(0)=0,\qquad y'(0)=1 .
+\]
+Setting $\eps=0$ leaves $y_0'+y_0=0$. The solution $Ae^{-t}$
+cannot satisfy both initial conditions. Where does the missing
+condition enter?
+
+If $y$ changes by an amount $B$ over a short time $\delta$, the
+derivative terms have sizes $\eps B/\delta^2$ and $B/\delta$.
+Balancing them gives $\delta=\eps$. The prescribed initial slope
+then suggests $B$ of order $\eps$. Put $T=t/\eps$ and
+$Y(T;\eps)=y(\eps T;\eps)$. The exact inner problem is
+\[
+ Y''+Y'+\eps Y=0,\qquad Y(0)=0,\quad Y'(0)=\eps ,
+\]
+where the primes now denote $T$ derivatives. Write
+$Y=\eps Y_1+\eps^2Y_2+\cdots$. At first order,
+\[
+ Y_1''+Y_1'=0,\qquad Y_1(0)=0,\quad Y_1'(0)=1,
+ \qquad Y_1=1-e^{-T}.
+\]
+For fixed $t>0$ the outer expansion starts with $\eps y_1(t)$, where
+$y_1'+y_1=0$ gives $y_1=a_1e^{-t}$. In the overlap
+$\eps\ll t\ll1$, $t\to0$ while $T\to\infty$. Thus
+$a_1=y_1(0)=Y_1(\infty)=1$. The common part is $\eps$.
+Adding the two approximations and subtracting this common part gives
+\[
+ \boxed{y_{\rm comp}(t)=\eps e^{-t}+\eps(1-e^{-t/\eps})-\eps
+ =\eps(e^{-t}-e^{-t/\eps}).}
+\]
+\edit{Clarification (p.~52)}{The handwritten composite expression is
+for the coefficient of $\eps$. Restoring the factor gives the
+approximation to $y$ itself. Its value at zero is zero and its initial
+slope is $1-\eps$, consistent to leading order.}
+
+\subsection{Second-order matching with an intermediate variable}
+\src{52--53}
+At the next order the outer and inner equations give
+\begin{align*}
+ y_2'+y_2&=-y_1'', & y_2(t)&=(a_2-t)e^{-t},\\
+ Y_2''+Y_2'&=-Y_1, & Y_2(T)&=2-T-(2+T)e^{-T},
+\end{align*}
+where $Y_2(0)=Y_2'(0)=0$. Now $Y_2(T)$ grows in magnitude like $T$.
+Equating the limits of the second coefficients would fail. The term
+$-\eps^2T=-\eps t$ already occurs in the first outer term when we
+expand $\eps e^{-t}$ near zero.
+
+To compare both expansions on the same scale put $t=\eps^\alpha\eta$,
+with $\eta>0$ fixed and $0<\alpha<1$. Then $T=\eps^{\alpha-1}\eta$.
+Denote the two-term truncations by $y^{(2)}$ and $Y^{(2)}$. We obtain
+\begin{align*}
+ y^{(2)}&=\eps-\eps^{1+\alpha}\eta+a_2\eps^2
+        +\OO(\eps^{1+2\alpha}+\eps^{2+\alpha}),\\
+ Y^{(2)}&=\eps-\eps^{1+\alpha}\eta+2\eps^2+o(\eps^2).
+\end{align*}
+The exponential in $Y^{(2)}$ is smaller than every power of $\eps$.
+To make the outer error $o(\eps^2)$ we need $1+2\alpha>2$.
+Hence any $\tfrac12<\alpha<1$ gives $\boxed{a_2=2}$.
+
+\subsection{Van Dyke's matching principle}
+\src{53}
+Suppose the outer and inner expansions use the same asymptotic scale
+$\mu_0,\mu_1,\ldots$, with $\mu_{k+1}=o(\mu_k)$. In the formal
+matching rule, the following two operations give the same common part:
+\begin{enumerate}
+ \item Truncate the outer expansion through $\mu_i$, write it in the
+ inner variable and re-expand at fixed $T$ through $\mu_j$.
+ \item Truncate the inner expansion through $\mu_j$, write it in the
+ outer variable and re-expand at fixed $t>0$ through $\mu_i$.
+\end{enumerate}
+One may work successively with $(i,j)=(0,0),(1,0),(1,1),(2,1),(2,2),\ldots$.
+For the initial layer the first-order comparison gives
+$\eps a_1=\eps$. Through second order the two common parts are
+\begin{align*}
+ \text{outer re-expanded at fixed }T &:\
+ \eps-\eps^2T+a_2\eps^2,\\
+ \text{inner re-expanded at fixed }t &:\
+ \eps-\eps t+2\eps^2 .
+\end{align*}
+Since $t=\eps T$, these agree precisely for $a_2=2$.
+\edit{Check (pp.~52--53)}{The characteristic roots are
+$r_\pm=(-1\pm\sqrt{1-4\eps})/(2\eps)$. The exact solution
+$\eps(e^{r_+t}-e^{r_-t})/\sqrt{1-4\eps}$ has slow part
+$\eps e^{-t}[1+\eps(2-t)+\OO(\eps^2)]$ at fixed $t>0$.
+This independently gives the same matching constants.}
+
+\subsection{A linear boundary-value problem: which end has the layer?}
+\src{54}
+Consider
+\[
+ \eps y''+y'=x,\qquad y(0)=0,\quad y(1)=1 .
+\]
+The reduced equation gives $y_0=x^2/2+C_0$. A change of order one
+over a width $\delta$ balances $\eps/\delta^2$ against $1/\delta$,
+so $\delta=\eps$. Which boundary condition should determine $C_0$?
+
+\edit{Reconstruction (p.~54)}{The scan suggests a left layer and
+ends at the balance for its width. The following calculation checks
+the side, completes the matching and compares with the exact solution.}
+Near the left endpoint set $X=x/\eps$. Then $Y''+Y'=\eps^2X$,
+with a decaying homogeneous mode $e^{-X}$. Near the right endpoint,
+$Z=(1-x)/\eps$ gives the leading equation $Y''-Y'=0$.
+Its nonconstant mode $e^Z$ grows toward the interior, so it cannot
+match a bounded outer solution. The layer belongs at the left.
+
+Use $y_0(1)=1$ to obtain $y_0=(1+x^2)/2$. The left inner solution
+satisfies $Y_0(0)=0$ and $Y_0(\infty)=y_0(0)=1/2$, giving
+$Y_0=(1-e^{-X})/2$. Subtracting the common value $1/2$ yields
+\[
+ \boxed{y_{\rm comp}(x)=\frac{1+x^2}{2}-\frac12 e^{-x/\eps}.}
+\]
+Indeed, solving first for $y'$ and imposing both boundary values gives
+\[
+ y(x)=\frac{x^2}{2}-\eps x+
+ \left(\frac12+\eps\right)\frac{1-e^{-x/\eps}}{1-e^{-1/\eps}} .
+\]
+The difference from the composite approximation is uniformly
+$\OO(\eps)$ on $[0,1]$.
+
 \appendix
 \section{Editorial register and remaining uncertainties}
-The sources comprise 47 scanned pages and seven supplementary photographs. The following list records
+The sources comprise 54 scanned pages and seven supplementary photographs. The following list records
 substantive departures from the handwriting; minor spelling,
 punctuation, dummy-index changes, and routine alignment are not listed.
 \begingroup\small
@@ -1754,6 +1984,14 @@ punctuation, dummy-index changes, and routine alignment are not listed.
  distinguished decay to all algebraic orders from exponential decay.
  \item Pages 46--47: estimated the oscillatory tail and justified the
  contour rotation for the square-root amplitude.
+ \item Pages 48--50: justified the stationary-phase cutoff and the
+ Fresnel rotation, corrected the negative-curvature factor and retained
+ $x$ in the constant phase on the deformed contour.
+ \item Pages 50--53: corrected the linear coefficient in the regular
+ perturbation, restored the composite amplitude and checked both
+ matching constants against the exact initial-value solution.
+ \item Page 54: justified the left boundary layer and completed the
+ inner, composite and exact solutions.
 \end{enumerate}
 The sketches of the two-root logarithmic and exponential equations,
 the narrow hyperbolic peak, the oscillations near a stationary point
