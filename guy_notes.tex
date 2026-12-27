@@ -1,5 +1,5 @@
 % Compile: pdflatex guy_notes.tex (twice for the contents).
-% Source: notes from guy 21_12_26.pdf, 54 pages.
+% Source: notes from guy 23_12_26.pdf, 57 pages.
 % Supplement: seven next-lesson photographs, numbered in upload order.
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
@@ -27,7 +27,7 @@
 \numberwithin{equation}{section}
 \title{Asymptotic Methods\\\large Guy's Handwritten Notes: Edited LaTeX Transcription}
 \author{Guy's course notes, with supplementary class notes}
-\date{Edition of 21 December 2026}
+\date{Edition of 23 December 2026}
 \begin{document}
 \maketitle
 \tableofcontents
@@ -1878,7 +1878,7 @@ $\eps e^{-t}[1+\eps(2-t)+\OO(\eps^2)]$ at fixed $t>0$.
 This independently gives the same matching constants.}
 
 \subsection{A linear boundary-value problem: which end has the layer?}
-\src{54}
+\src{54--55}
 Consider
 \[
  \eps y''+y'=x,\qquad y(0)=0,\quad y(1)=1 .
@@ -1887,14 +1887,13 @@ The reduced equation gives $y_0=x^2/2+C_0$. A change of order one
 over a width $\delta$ balances $\eps/\delta^2$ against $1/\delta$,
 so $\delta=\eps$. Which boundary condition should determine $C_0$?
 
-\edit{Reconstruction (p.~54)}{The scan suggests a left layer and
-ends at the balance for its width. The following calculation checks
-the side, completes the matching and compares with the exact solution.}
 Near the left endpoint set $X=x/\eps$. Then $Y''+Y'=\eps^2X$,
 with a decaying homogeneous mode $e^{-X}$. Near the right endpoint,
 $Z=(1-x)/\eps$ gives the leading equation $Y''-Y'=0$.
 Its nonconstant mode $e^Z$ grows toward the interior, so it cannot
 match a bounded outer solution. The layer belongs at the left.
+\edit{Correction (p.~55)}{The opening line says the layer is on the
+right, but $x=\eps X$ and $Y(0)=0$ describe the left endpoint, as on p.~54.}
 
 Use $y_0(1)=1$ to obtain $y_0=(1+x^2)/2$. The left inner solution
 satisfies $Y_0(0)=0$ and $Y_0(\infty)=y_0(0)=1/2$, giving
@@ -1902,17 +1901,201 @@ $Y_0=(1-e^{-X})/2$. Subtracting the common value $1/2$ yields
 \[
  \boxed{y_{\rm comp}(x)=\frac{1+x^2}{2}-\frac12 e^{-x/\eps}.}
 \]
-Indeed, solving first for $y'$ and imposing both boundary values gives
+\paragraph{Exercise: find $Y_1$ by Van Dyke's rule.}
+\edit{Reconstruction (p.~55)}{The notes leave the first correction
+as an exercise. We match through order $\eps$ and check the result
+against the exact solution.}
+The outer correction satisfies $y_1'=-y_0''=-1$ and $y_1(1)=0$,
+so $y_1=1-x$. In the inner equation the forcing starts at order
+$\eps^2$. Thus $Y_1''+Y_1'=0$ and $Y_1(0)=0$, giving
+$Y_1=B_1(1-e^{-X})$. Re-expand the two approximations:
+\begin{align*}
+ y_0(\eps X)+\eps y_1(\eps X)
+ &=\tfrac12+\eps+\eps^2(X^2/2-X),\\
+ Y_0(x/\eps)+\eps Y_1(x/\eps)
+ &=\tfrac12+\eps B_1-(\tfrac12+\eps B_1)e^{-x/\eps}.
+\end{align*}
+At fixed $X$ we drop the quadratic term in $\eps$ in the first line.
+At fixed $x>0$ the exponential in the second line is beyond all
+algebraic orders. The common part is $\tfrac12+\eps$, whence
+\[
+ \boxed{Y_1(X)=1-e^{-X}},\qquad
+ y_{\rm comp}^{(1)}(x)=\frac{1+x^2}{2}+\eps(1-x)
+ -\left(\frac12+\eps\right)e^{-x/\eps}.
+\]
+Solving first for $y'$ and imposing both boundary values gives
 \[
  y(x)=\frac{x^2}{2}-\eps x+
  \left(\frac12+\eps\right)\frac{1-e^{-x/\eps}}{1-e^{-1/\eps}} .
 \]
-The difference from the composite approximation is uniformly
-$\OO(\eps)$ on $[0,1]$.
+The leading composite has uniform error $\OO(\eps)$ on $[0,1]$.
+Including the first correction reduces it to $\OO(e^{-1/\eps})$.
+
+\subsection{The sign of the first-derivative coefficient}
+\src{55--56}
+Consider
+\[
+ \eps y''+a(x)y'+b(x)y=0,\qquad y(0)=\alpha,\quad y(1)=\beta.
+\]
+Suppose $a,b$ are continuous on $[0,1]$ and $a$ never vanishes.
+Then $a$ has a fixed sign. The outer equation $ay_0'+by_0=0$ admits
+one boundary condition. At the other end we need a mode that decays
+as we move into the interval.
+
+\paragraph{Case I. $a>0$.}
+Put $X=x/\eps$. The inner equation is
+\[
+ Y''+a(\eps X)Y'+\eps b(\eps X)Y=0,\qquad Y(0)=\alpha.
+\]
+At fixed $X$, $Y_0''+a(0)Y_0'=0$ gives a constant and a decaying
+mode $e^{-a(0)X}$. Hence the layer is on the left. Use $y_0(1)=\beta$
+and match at $x=0$:
+\[
+ y_0(x)=\beta\exp\left(\int_x^1\frac{b(t)}{a(t)}\,dt\right),
+ \qquad M_L=y_0(0)=\lim_{X\to\infty}Y_0(X).
+\]
+Since $Y_0(0)=\alpha$, we obtain
+\[
+ Y_0(X)=M_L+(\alpha-M_L)e^{-a(0)X},\qquad
+ y_{\rm comp}(x)=y_0(x)+(\alpha-M_L)e^{-a(0)x/\eps}.
+\]
+
+\paragraph{Case II. $a<0$.}
+Now the left mode grows. Set $X=(1-x)/\eps$ at the right endpoint.
+Since $y'=-Y'/\eps$ and $y''=Y''/\eps^2$, we get
+\[
+ Y''-a(1-\eps X)Y'+\eps b(1-\eps X)Y=0,\qquad Y(0)=\beta.
+\]
+The leading equation $Y_0''-a(1)Y_0'=0$ has the decaying mode
+$e^{a(1)X}$. Use $y_0(0)=\alpha$ and match at $x=1$:
+\[
+ y_0(x)=\alpha\exp\left(-\int_0^x\frac{b(t)}{a(t)}\,dt\right),
+ \qquad M_R=y_0(1)=\lim_{X\to\infty}Y_0(X).
+\]
+Since $Y_0(0)=\beta$, we obtain
+\[
+ Y_0(X)=M_R+(\beta-M_R)e^{a(1)X},\qquad
+ y_{\rm comp}(x)=y_0(x)+(\beta-M_R)e^{a(1)(1-x)/\eps}.
+\]
+\edit{Correction (pp.~55--56)}{For $a<0$ the layer is on the right
+and the outer limit is taken at $x=1$. In both cases the second
+derivative carries a factor $\eps^{-2}$. Continuity suffices to
+replace $a$ by its endpoint value at leading order.}
+In either case the layer amplitude is the mismatch between the
+prescribed value and the outer value. If they agree, there is no
+order-one layer.
+
+\subsection{Two endpoint layers when the first derivative is absent}
+\src{56}
+What happens if $a\equiv0$? Consider
+\[
+ \eps u''+(x^2-2)u=-1,\qquad -1<x<1,\qquad u(-1)=u(1)=0.
+\]
+The outer equation is algebraic. It gives $u_0(x)=1/(2-x^2)$,
+so $u_0(-1)=u_0(1)=1$. Both boundary conditions fail. Balancing
+$\eps/\delta^2$ with $1$ gives a layer of width $\delta=\sqrt\eps$
+at each end.
+
+On the right put $X_R=(1-x)/\sqrt\eps$. Then
+\[
+ U''+\big[(1-\sqrt\eps\,X_R)^2-2\big]U=-1,\qquad U(0)=0.
+\]
+At leading order $U_0''-U_0=-1$, so
+$U_0=1+Ae^{X_R}+Be^{-X_R}$. Matching to $u_0(1)=1$ eliminates
+the growing term. The boundary condition gives $B=-1$, hence
+$U_0=1-e^{-X_R}$.
+
+\edit{Reconstruction (p.~56)}{The notes work out the right layer.
+Reflection $x\mapsto-x$ gives the same profile on the left with
+$X_L=(1+x)/\sqrt\eps$. Each profile has common part $1$.}
+Adding both corrections gives
+\[
+ \boxed{u_{\rm comp}(x)=\frac{1}{2-x^2}
+ -e^{-(1+x)/\sqrt\eps}-e^{-(1-x)/\sqrt\eps}.}
+\]
+At either endpoint only the exponentially small contribution from
+the opposite layer remains.
+
+\subsection{An internal transition layer at a change of sign}
+\src{57}
+Consider
+\[
+ \eps u''+(x-\tfrac12)u'-(x-\tfrac12)u=0,\qquad u(0)=u(1)=1.
+\]
+Here $a(0)<0$ rules out a decaying left layer and $a(1)>0$ rules
+out a decaying right layer. Away from $x=\tfrac12$ we can divide
+by $x-\tfrac12$ to get $u_0'=u_0$. Using the boundary condition
+on each side gives
+\[
+ u_0(x)=
+ \begin{cases}
+ e^x,&x<\tfrac12,\\
+ e^{x-1},&x>\tfrac12.
+ \end{cases}
+\]
+The left and right limits are $\sqrt e$ and $1/\sqrt e$. How does
+the solution pass from one to the other? The narrow region joining
+the branches is called an \emph{internal layer} (also a transition
+or shock layer in the notes).
+
+Set $x=\tfrac12+\delta X$ and $u(x;\eps)=U(X;\eps)$. Then
+\[
+ \frac{\eps}{\delta^2}U''+XU'-\delta XU=0.
+\]
+The coefficient $x-\tfrac12$ cancels the $1/\delta$ in the first
+derivative. Thus $\delta=\sqrt\eps$, and the leading problem is
+\[
+ U_0''+XU_0'=0,\qquad
+ U_0(-\infty)=\sqrt e,\qquad U_0(+\infty)=1/\sqrt e.
+\]
+Both conditions come from matching. Integrating once gives
+$U_0'=C_2 e^{-X^2/2}$, so
+\[
+ U_0(X)=C_1+C_2\int_{-\infty}^X e^{-t^2/2}\,dt,\qquad
+ C_1=\sqrt e,\quad C_1+\sqrt{2\pi}\,C_2=1/\sqrt e.
+\]
+Writing $\Phi(X)=(2\pi)^{-1/2}\int_{-\infty}^X e^{-t^2/2}\,dt$, we find
+\[
+ \boxed{U_0(X)=\sqrt e+\big(1/\sqrt e-\sqrt e\big)\Phi(X).}
+\]
+\edit{Clarification (p.~57)}{The two outer branches increase, but the
+inner profile decreases since $C_2<0$. At $x=\tfrac12$ it passes
+through the mean of the two limiting values, since $\Phi(0)=1/2$.}
+
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(114,39)(-10,-5)
+ \thinlines
+ \put(0,0){\vector(1,0){100}}
+ \put(0,0){\vector(0,1){33}}
+ \put(102,0){\makebox(0,0){$x$}}
+ \put(-3,32){\makebox(0,0){$u$}}
+ \put(0,-3){\makebox(0,0){\small $0$}}
+ \put(46,-3){\makebox(0,0){\small $1/2$}}
+ \put(92,-3){\makebox(0,0){\small $1$}}
+ \put(92,-1){\line(0,1){2}}
+ \put(-2,17){\makebox(0,0)[r]{\small $1$}}
+ \put(-2,28){\makebox(0,0)[r]{\small $\sqrt e$}}
+ \put(-2,10.3){\makebox(0,0)[r]{\small $1/\sqrt e$}}
+ {\color{gray}\multiput(46,0)(0,2){14}{\line(0,1){1}}
+ \multiput(0,28)(2,0){23}{\line(1,0){1}}
+ \multiput(0,10.3)(2,0){23}{\line(1,0){1}}}%
+ \linethickness{0.9pt}%
+ {\color{blue!65!black}
+ \qbezier(0,17)(21,20.9)(42,26.8)
+ \qbezier(50,10.8)(71,13.1)(92,17)
+ \put(18,24){\makebox(0,0){\small $e^x$}}
+ \put(77,18){\makebox(0,0){\small $e^{x-1}$}}}%
+ {\color{magenta!70!black}
+ \qbezier(42,26.8)(45,27.65)(46,19.2)
+ \qbezier(46,19.2)(47,10.45)(50,10.8)
+ \put(51,25){\makebox(0,0)[l]{\small inner layer}}}
+\end{picture}
+\end{center}
 
 \appendix
 \section{Editorial register and remaining uncertainties}
-The sources comprise 54 scanned pages and seven supplementary photographs. The following list records
+The sources comprise 57 scanned pages and seven supplementary photographs. The following list records
 substantive departures from the handwriting; minor spelling,
 punctuation, dummy-index changes, and routine alignment are not listed.
 \begingroup\small
@@ -1990,8 +2173,14 @@ punctuation, dummy-index changes, and routine alignment are not listed.
  \item Pages 50--53: corrected the linear coefficient in the regular
  perturbation, restored the composite amplitude and checked both
  matching constants against the exact initial-value solution.
- \item Page 54: justified the left boundary layer and completed the
- inner, composite and exact solutions.
+ \item Pages 54--55: corrected the endpoint label, solved the Van Dyke
+ exercise for $Y_1$ and checked the composite against the exact solution.
+ \item Pages 55--56: corrected the right-layer matching limit and
+ derivative scaling, and supplied both composite approximations.
+ \item Page 56: reflected the right layer to obtain the left one and
+ combined the two corrections.
+ \item Page 57: evaluated the Gaussian matching constants and redrew
+ the transition between the two outer branches.
 \end{enumerate}
 The sketches of the two-root logarithmic and exponential equations,
 the narrow hyperbolic peak, the oscillations near a stationary point
